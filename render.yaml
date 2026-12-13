@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: examination-management-portal
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: EMP_SECRET_KEY
+        generateValue: true
+      - key: EMP_HTTPS_ONLY
+        value: "1"
+      - key: EMP_DEBUG
+        value: "0"
